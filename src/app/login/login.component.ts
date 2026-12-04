@@ -149,7 +149,7 @@ export class LoginComponent implements OnInit {
       Distribution_App_Flg: this.platformId == 2 || this.platformId == 4 ? true : false
     };
 
-    console.log('Login Data:', loginData);
+    // console.log('Login Data:', loginData);
 
     this.showloader = true;
 
@@ -160,7 +160,7 @@ export class LoginComponent implements OnInit {
 
       next: (data: any) => {
 
-        console.log("Login Response: ", data);
+        // console.log("Login Response: ", data);
 
         // STEP 1: Check login credentials
 
@@ -180,18 +180,18 @@ export class LoginComponent implements OnInit {
           nonce: data.Nounce
         };
 
-        console.log('STEP 1: Static Challenge:', challenge);
+        // console.log('STEP 1: Static Challenge:', challenge);
 
         // STEP 3: Call Chrome Extension only once
 
-        console.log('STEP 2: Calling DeviceAuthService');
+        // console.log('STEP 2: Calling DeviceAuthService');
 
         this.deviceAuthService.verifyDevice(
           challenge.challengeId,
           challenge.nonce
         ).then((device: any) => {
 
-          console.log('STEP 3: Device Response:', device);
+          // console.log('STEP 3: Device Response:', device);
 
           // STEP 4: Prepare device verification payload
 
@@ -219,7 +219,7 @@ export class LoginComponent implements OnInit {
           };
 
 
-          console.log('STEP 4: Auth Payload:', verificationPayload);
+          // console.log('STEP 4: Auth Payload:', verificationPayload);
 
           this.apiService.postCall(
             `${this.apiService.baseURL}/ValidateTerminalSignaturePostlogin`,
@@ -227,7 +227,7 @@ export class LoginComponent implements OnInit {
           ).subscribe(
             (verificationRes: any) => {
 
-              console.log('Terminal Verification Response:', verificationRes);
+              // console.log('Terminal Verification Response:', verificationRes);
 
               if (verificationRes.Physical_Terminal_Validated_Flag == 0) {
 
@@ -239,7 +239,7 @@ export class LoginComponent implements OnInit {
               } else {
 
                 // STEP 5: Complete Login
-                console.log('STEP 5: Completing Login');
+                // console.log('STEP 5: Completing Login');
 
                 this.completeLogin(data);
 
@@ -251,7 +251,7 @@ export class LoginComponent implements OnInit {
             },
             (error) => {
 
-              console.log('Device Authentication Error:', error);
+              // console.log('Device Authentication Error:', error);
 
               this.showloader = false;
               this.loadingBtn = true;
@@ -265,7 +265,7 @@ export class LoginComponent implements OnInit {
 
         }).catch((error: any) => {
 
-          console.error('Device Authentication Error:', error);
+          // console.error('Device Authentication Error:', error);
 
           this.showloader = false;
           this.loadingBtn = true;
@@ -280,7 +280,7 @@ export class LoginComponent implements OnInit {
 
       error: (error) => {
 
-        console.error('Login API Error:', error);
+        // console.error('Login API Error:', error);
 
         this.showloader = false;
         this.loadingBtn = true;
