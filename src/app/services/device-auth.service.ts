@@ -13,12 +13,11 @@ export class DeviceAuthService {
     private extensionId = 'mlcoelbiokdnackjeefieipoeckemfgc';
 
 
-
     verifyDevice(challengeId: string, nonce: string): Promise<any> {
 
         return new Promise((resolve, reject) => {
 
-            console.log('DEVICE AUTH 1: verifyDevice() started');
+            // console.log('DEVICE AUTH 1: verifyDevice() started');
 
             if (
                 typeof chrome === 'undefined' ||
@@ -48,7 +47,7 @@ export class DeviceAuthService {
 
                     responseReceived = true;
 
-                    console.warn('Device authentication timed out. Continuing with empty device details.');
+                    // console.warn('Device authentication timed out. Continuing with empty device details.');
 
                     resolve({
                         success: true,
@@ -83,10 +82,10 @@ export class DeviceAuthService {
 
                     if (chrome.runtime.lastError) {
 
-                        console.warn(
-                            'Extension error. Continuing without device details:',
-                            chrome.runtime.lastError.message
-                        );
+                        // console.warn(
+                        //     'Extension error. Continuing without device details:',
+                        //     chrome.runtime.lastError.message
+                        // );
 
                         resolve({
                             success: true,
@@ -103,7 +102,7 @@ export class DeviceAuthService {
                         return;
                     }
 
-                    console.log('DEVICE AUTH 4: Extension response:', response);
+                    // console.log('DEVICE AUTH 4: Extension response:', response);
 
                     // Extension returned no response or unsuccessful response
                     if (!response || !response.success) {
