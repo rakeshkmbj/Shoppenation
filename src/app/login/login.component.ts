@@ -11,6 +11,7 @@ import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { NgxSpinnerService } from "ngx-bootstrap-spinner";
 import { DeviceAuthService } from '../services/device-auth.service';
 import { ApiService } from '../services/api.service';
+import { EncryptionService } from '../services/encryption.service';
 
 declare var $: any;
 
@@ -46,7 +47,8 @@ export class LoginComponent implements OnInit {
     public commonservice: CommonService,
     private toastr: ToastrService,
     private deviceAuthService: DeviceAuthService,
-    private apiService: ApiService
+    private apiService: ApiService,
+    private encryptionService: EncryptionService,
   ) {
 
     this.loginForm = new FormGroup({
@@ -144,6 +146,11 @@ export class LoginComponent implements OnInit {
       PlatformId: 2,
       UserDomainId: +this.domainid,
       UserLoginMobileNumber: +this.loginForm.value.mobile,
+
+      // UserLoginPassword: this.encryptionService.encryptPassword(
+      //   this.loginForm.value.password
+      // ),
+
       UserLoginPassword: this.loginForm.value.password,
       MDR_App_Flg: this.platformId == 3 ? true : false,
       Distribution_App_Flg: this.platformId == 2 || this.platformId == 4 ? true : false
