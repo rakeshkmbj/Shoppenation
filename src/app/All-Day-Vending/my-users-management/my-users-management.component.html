@@ -255,6 +255,9 @@
                             <option value="34">ACCOUNT MANAGER</option>
                             <option value="35">ACCOUNT CARD MANAGER</option>
                             <option value="37">ACCOUNT CARD HOLDER</option>
+                            <option value="38">ACCOUNT MANAGER - WITH NETCOMM</option>
+                            <option value="39">POS OPERATION MANAGER</option>
+                            <option value="40">POS PRODUCTS MANAGER</option>
                         </select>
                     </div>
                 </div>
@@ -307,10 +310,10 @@
             </div>
             <div class="row">
                 <div class="col-md-12 mt-2">
-                    <button *ngIf="editMode" [disabled]="addStoreUserForm.invalid" (click)="EditStoreUsers()" type="button"
-                        class="btn custom-btn float-right">Update User Details</button>
-                    <button *ngIf="!editMode" [disabled]="addStoreUserForm.invalid" (click)="addStoreUser()" type="button"
-                        class="btn custom-btn float-right">Save User Details</button>
+                    <button *ngIf="editMode" [disabled]="addStoreUserForm.invalid" (click)="EditStoreUsers()"
+                        type="button" class="btn custom-btn float-right">Update User Details</button>
+                    <button *ngIf="!editMode" [disabled]="addStoreUserForm.invalid" (click)="addStoreUser()"
+                        type="button" class="btn custom-btn float-right">Save User Details</button>
                 </div>
             </div>
         </form>

@@ -204,6 +204,9 @@
                             <option value="34">ACCOUNT MANAGER</option>
                             <option value="35">ACCOUNT CARD MANAGER</option>
                             <option value="37">ACCOUNT CARD HOLDER</option>
+                            <option value="38">ACCOUNT MANAGER - WITH NETCOMM</option>
+                            <option value="39">POS OPERATION MANAGER</option>
+                            <option value="40">POS PRODUCTS MANAGER</option>
                         </select>
                     </div>
                 </div>
@@ -375,7 +378,8 @@
     <div class="modal-header">
 
         <h4 class="modal-title pull-left">
-            {{ selectedThirdNode.CategoryName === 'Manufacturer' ? 'Enterprise Macro Setup' : 'Net. Commerce Partnersetup' }}
+            {{ selectedThirdNode.CategoryName === 'Manufacturer' ? 'Enterprise Macro Setup' : 'Net. Commerce
+            Partnersetup' }}
         </h4>
 
         <button type="button" class="close pull-right" aria-label="Close" (click)="modalRef.hide()">
